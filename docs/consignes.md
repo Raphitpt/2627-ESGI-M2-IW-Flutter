@@ -7,7 +7,7 @@ Module **Programmation multiplateforme avec Flutter** (05FS06803).
 Vous réalisez **en binôme** une application Flutter **sur le thème de votre choix**.
 L'application consomme une API publique (un webservice) et respecte les exigences ci-dessous.
 
-Le projet est présenté lors d'une **soutenance**.
+Le projet est présenté lors d'une **soutenance**. Il donne lieu à **deux notes** : une note de code et une note de soutenance.
 
 ## Exigences
 
