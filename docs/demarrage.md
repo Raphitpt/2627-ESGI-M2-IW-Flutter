@@ -5,11 +5,11 @@
 ## 1. Vérifier son poste
 
 ```bash
-flutter --version    # doit afficher Flutter 3.47 ou plus récent, canal stable
+flutter --version    # doit afficher Flutter 3.50.1, canal stable
 flutter doctor       # corriger les points en rouge avant de continuer
 ```
 
-Si votre version est plus ancienne : `flutter upgrade`.
+Si votre version est plus ancienne : `flutter upgrade`. Le projet refuse de s'installer avec une version antérieure à 3.50.1.
 
 Éditeur conseillé : VS Code avec l'extension **Flutter** (ou Android Studio avec le plugin Flutter).
 
@@ -68,6 +68,7 @@ Sur la page de votre fork : onglet **Actions**, puis cliquez sur le bouton qui a
 | Symptôme | Piste |
 |----------|-------|
 | `flutter create` refuse le nom du projet | Le `name` du `pubspec.yaml` contient une majuscule, un tiret ou un espace. |
-| `Target of URI doesn't exist: package:material_ui/...` | Lancer `flutter pub get`, et vérifier que Flutter est en 3.47 ou plus. |
+| `Target of URI doesn't exist: package:material_ui/...` | Lancer `flutter pub get`, et vérifier que Flutter est en 3.50.1. |
+| `The current Flutter SDK version is ...` au `pub get` | Flutter est trop ancien : `flutter upgrade`. |
 | L'analyse échoue sur `test/widget_test.dart` | L'import du test ne correspond pas au nouveau nom du projet (étape 4). |
 | Pas de réseau dans l'APK de release Android | Ajouter `<uses-permission android:name="android.permission.INTERNET"/>` dans `android/app/src/main/AndroidManifest.xml`. |

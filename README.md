@@ -79,7 +79,7 @@ lib/
 
 ## Installation et lancement
 
-Prérequis : Flutter stable 3.47 ou plus récent.
+Prérequis : Flutter 3.50.1.
 
 ```bash
 git clone [URL de votre fork]

@@ -23,7 +23,7 @@ Le projet est présenté lors d'une **soutenance**. Il donne lieu à **deux note
 
 ## Contraintes techniques
 
-- **Flutter stable 3.47 ou plus récent** : le projet utilise le paquet `material_ui`, qui remplace `package:flutter/material.dart`.
+- **Flutter 3.50.1** (dernière version stable) : tout le module se fait sur cette version. Le projet utilise le paquet `material_ui`, qui remplace `package:flutter/material.dart`, désormais déprécié.
 - **Paquets fournis** : `http` pour les appels réseau, `provider` pour l'état global. Vous pouvez en ajouter d'autres si vous savez justifier leur usage.
 - **API publique de votre choix**, différente de celle utilisée en cours (DummyJSON).
 - **Structure du dossier `lib/` respectée** (voir ci-dessous).
