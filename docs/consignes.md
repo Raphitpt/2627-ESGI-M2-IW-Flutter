@@ -25,7 +25,7 @@ Le projet est présenté lors d'une **soutenance**.
 
 - **Flutter stable 3.47 ou plus récent** : le projet utilise le paquet `material_ui`, qui remplace `package:flutter/material.dart`.
 - **Paquets fournis** : `http` pour les appels réseau, `provider` pour l'état global. Vous pouvez en ajouter d'autres si vous savez justifier leur usage.
-- **API publique de votre choix**, différente de celles utilisées en cours (DummyJSON et TheMealDB).
+- **API publique de votre choix**, différente de celle utilisée en cours (DummyJSON).
 - **Structure du dossier `lib/` respectée** (voir ci-dessous).
 - **`flutter analyze` sans erreur** : la vérification automatique de votre fork doit être verte.
 - **Aucune clé d'API dans le dépôt** si votre API en demande une.
