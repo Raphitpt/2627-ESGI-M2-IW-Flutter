@@ -1,6 +1,6 @@
 # Démarrer le projet
 
-À faire **une seule fois par binôme**, dans l'ordre.
+À faire **une seule fois**, dans l'ordre.
 
 ## 1. Vérifier son poste
 
@@ -13,11 +13,9 @@ Si votre version est plus ancienne : `flutter upgrade`. Le projet refuse de s'in
 
 Éditeur conseillé : VS Code avec l'extension **Flutter** (ou Android Studio avec le plugin Flutter).
 
-## 2. Forker et partager le dépôt
+## 2. Forker le dépôt
 
-1. **Un seul membre** clique sur **Fork** en haut de la page du dépôt.
-2. Sur le fork : **Settings**, puis **Collaborators**, puis **Add people** : ajoutez votre binôme.
-3. Le binôme accepte l'invitation reçue par e-mail.
+Cliquez sur **Fork** en haut de la page du dépôt : une copie est créée sur votre compte GitHub. Vous travaillez uniquement sur cette copie.
 
 ## 3. Cloner le fork
 

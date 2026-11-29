@@ -6,12 +6,11 @@
 > Lisez d'abord les [consignes](docs/consignes.md), puis suivez le [guide de démarrage](docs/demarrage.md).
 > Complétez ensuite ce README en remplaçant **tous les passages entre crochets**, et supprimez ce bloc.
 
-## Équipe
+## Auteur
 
-| Nom | Prénom | Compte GitHub | Principales contributions |
-|-----|--------|---------------|---------------------------|
-| [Nom] | [Prénom] | [@compte] | [Écrans, services, état global...] |
-| [Nom] | [Prénom] | [@compte] | [Écrans, services, état global...] |
+| Nom | Prénom | Compte GitHub |
+|-----|--------|---------------|
+| [Nom] | [Prénom] | [@compte] |
 
 ## Présentation
 

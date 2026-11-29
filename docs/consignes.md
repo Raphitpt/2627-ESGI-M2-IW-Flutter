@@ -4,7 +4,7 @@ Module **Programmation multiplateforme avec Flutter** (05FS06803).
 
 ## Le sujet
 
-Vous réalisez **en binôme** une application Flutter **sur le thème de votre choix**.
+Vous réalisez **seul** une application Flutter **sur le thème de votre choix**.
 L'application consomme une API publique (un webservice) et respecte les exigences ci-dessous.
 
 Le projet est présenté lors d'une **soutenance**. Il donne lieu à **deux notes** : une note de code et une note de soutenance.
@@ -52,8 +52,8 @@ Les dossiers `android/`, `ios/` et `web/` sont générés par `flutter create .`
 
 ## Rendu
 
-- **Un seul fork par binôme.** Le second membre est ajouté comme collaborateur.
-- **Les deux membres committent** avec leur propre compte GitHub.
+- **Un fork par étudiant**, sur votre propre compte GitHub.
+- **Des commits réguliers**, avec des messages clairs : l'historique montre l'avancement du projet.
 - Le rendu correspond au **dernier commit de la branche `main`** à la date communiquée par l'intervenant.
 - Le **README est entièrement complété** et les captures d'écran sont dans `docs/captures/`.
 
@@ -61,7 +61,7 @@ Les dossiers `android/`, `ios/` et `web/` sont générés par `flutter create .`
 
 - Démonstration de l'application en fonctionnement (émulateur, téléphone ou navigateur).
 - Présentation du code : où et comment chaque exigence E1 à E7 est satisfaite.
-- Les deux membres présentent et répondent aux questions.
+- Vous savez expliquer l'ensemble de votre code et répondez aux questions.
 
 Les modalités pratiques de la soutenance vous seront communiquées par l'intervenant.
 
