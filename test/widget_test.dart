@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:torrefacteur/main.dart';
+import 'package:nutrifood/main.dart';
 
 void main() {
   testWidgets("L'application démarre", (tester) async {
