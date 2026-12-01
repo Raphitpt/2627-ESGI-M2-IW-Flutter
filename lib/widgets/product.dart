@@ -20,7 +20,7 @@ class ProductCard extends StatelessWidget {
           [product.brands, product.quantity].whereType<String>().join(' · '),
         ),
         trailing: product.nutriscoreGrade != null
-            ? SvgPicture.network(product.nutrsicoreAssetGradeUrl())
+            ? SvgPicture.network(product.nutriscoreAssetGradeUrl())
             : null,
       ),
     );

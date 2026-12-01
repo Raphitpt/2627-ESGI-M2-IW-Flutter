@@ -50,7 +50,7 @@ class Product {
     };
   }
 
-  String nutrsicoreAssetGradeUrl() {
+  String nutriscoreAssetGradeUrl() {
     return switch (nutriscoreGrade?.toLowerCase()) {
       'a' => 'https://static.openfoodfacts.org/images/attributes/dist/nutriscore-a-new-fr.svg',
       'b' => 'https://static.openfoodfacts.org/images/attributes/dist/nutriscore-b-new-fr.svg',
