@@ -1,6 +1,8 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nutrifood/models/product.dart';
+import 'package:nutrifood/providers/favorites_provider.dart';
+import 'package:provider/provider.dart';
 import 'package:nutrifood/screens/product_detail_screen.dart';
 import 'package:nutrifood/screens/product_list_screen.dart';
 import 'package:nutrifood/screens/scanner_screen.dart';
@@ -16,6 +18,8 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final favoritesCount = context.watch<FavoritesProvider>().count;
+
     return Scaffold(
       appBar: AppBar(title: const Text('NutriFood App')),
       body: const ProductListScreen(),
@@ -39,9 +43,16 @@ class HomeScreen extends StatelessWidget {
         child: const Icon(Icons.barcode_reader),
       ),
       bottomNavigationBar: BottomNavigationBar(
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.add), label: 'Add'),
+        items: [
+          const BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(
+            icon: Badge(
+              isLabelVisible: favoritesCount > 0,
+              label: Text('$favoritesCount'),
+              child: const Icon(Icons.favorite),
+            ),
+            label: 'Favoris',
+          ),
         ],
       ),
     );
