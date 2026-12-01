@@ -1,6 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nutrifood/models/product.dart';
-import 'package:nutrifood/screens/product_detail_screen.dart';
 import 'package:nutrifood/screens/product_list_screen.dart';
 
 void main() {

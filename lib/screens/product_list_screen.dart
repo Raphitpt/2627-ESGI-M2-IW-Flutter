@@ -4,10 +4,10 @@ import 'package:nutrifood/services/fake_product_service.dart';
 import 'package:nutrifood/widgets/product.dart';
 
 class ProductListScreen extends StatefulWidget {
-  ProductListScreen({Key? key}) : super(key: key);
+  const ProductListScreen({super.key});
 
   @override
-  _ProductListScreenState createState() => _ProductListScreenState();
+  State<ProductListScreen> createState() => _ProductListScreenState();
 }
 
 class _ProductListScreenState extends State<ProductListScreen> {
