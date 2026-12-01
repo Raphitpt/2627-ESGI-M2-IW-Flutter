@@ -6,7 +6,9 @@ import '../models/product.dart';
 class ProductCard extends StatelessWidget {
   final Product product;
 
-  const ProductCard({super.key, required this.product});
+  final VoidCallback onTap;
+
+  const ProductCard({super.key, required this.product, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -22,6 +24,7 @@ class ProductCard extends StatelessWidget {
         trailing: product.nutriscoreGrade != null
             ? SvgPicture.network(product.nutriscoreAssetGradeUrl())
             : null,
+        onTap: onTap,
       ),
     );
   }
