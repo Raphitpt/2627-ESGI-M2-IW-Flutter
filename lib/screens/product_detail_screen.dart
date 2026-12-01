@@ -23,10 +23,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.product.name ?? 'Produit inconnu'),
+        title: Text('Détail du produit'),
         actions: [
           IconButton(
             onPressed: _isChecked
