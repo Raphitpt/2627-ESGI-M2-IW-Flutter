@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:nutrifood/models/product.dart';
 import 'package:nutrifood/screens/product_detail_screen.dart';
+import 'package:nutrifood/screens/product_list_screen.dart';
 
 void main() {
   runApp(const App());
@@ -19,32 +20,7 @@ class App extends StatelessWidget {
       ),
       home: Scaffold(
         appBar: AppBar(title: const Text('NutriFood App')),
-        body: ProductDetailScreen(
-          product: Product(
-            code: '3046920011334',
-            name: 'Champs-Élysées',
-            brands: 'Lindt',
-            quantity: '469 g',
-            nutriscoreGrade: 'b',
-            imageUrl: 'https://images.openfoodfacts.net/images/products/304/692/001/1334/front_fr.50.200.jpg',
-          ),
-        ),
-        /* ListView(
-          children:
-           [
-            ProductCard(
-              product: Product(
-                code: '3046920011334',
-                name: 'Champs-Élysées',
-                brands: 'Lindt',
-                quantity: '469 g',
-                nutriscoreGrade: 'b',
-                imageUrl: 'https://images.openfoodfacts.net/images/products/304/692/001/1334/front_fr.50.200.jpg',
-              ),
-            ),
-          ],
-        ) */
-        // floatingActionButton: FloatingActionButton(onPressed: () => print(const Text('coucou'))),
+        body: ProductListScreen(),
         bottomNavigationBar: BottomNavigationBar(
           items: const [
             BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
