@@ -63,50 +63,58 @@ class _AddTrackingScreenState extends State<AddTrackingScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text("Ajouter un suivi")),
-      body: FutureBuilder<Product>(
-        future: _future,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (snapshot.hasError) {
-            return const Center(child: Text('Erreur de chargement'));
-          }
-          final product = snapshot.data!;
-          return ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              if (product.imageUrl != null)
-                AspectRatio(
-                  aspectRatio: 1.5,
-                  child: Image.network(product.imageUrl!),
-                ),
-              const SizedBox(height: 16),
-              Text(
-                product.name ?? 'Produit inconnu',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              if (product.brands != null) Text(product.brands!),
-              const SizedBox(height: 24),
-              OutlinedButton.icon(
-                onPressed: _pickDate,
-                icon: const Icon(Icons.event),
-                label: Text(
-                  _expiryDate == null
-                      ? 'Choisir la date de péremption'
-                      : 'Périme le ${_formatDate(_expiryDate!)}',
-                ),
-              ),
-              const SizedBox(height: 16),
-              FilledButton(
-                onPressed: _expiryDate == null || _saving
-                    ? null
-                    : () => _save(product),
-                child: const Text('Enregistrer'),
-              ),
-            ],
-          );
-        },
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: FutureBuilder<Product>(
+            future: _future,
+            builder: (context, snapshot) {
+              if (snapshot.connectionState != ConnectionState.done) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (snapshot.hasError) {
+                return const Center(child: Text('Erreur de chargement'));
+              }
+              final product = snapshot.data!;
+              return ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  if (product.imageUrl != null)
+                    SizedBox(
+                      height: 220,
+                      child: Image.network(
+                        product.imageUrl!,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                  const SizedBox(height: 16),
+                  Text(
+                    product.name ?? 'Produit inconnu',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  if (product.brands != null) Text(product.brands!),
+                  const SizedBox(height: 24),
+                  OutlinedButton.icon(
+                    onPressed: _pickDate,
+                    icon: const Icon(Icons.event),
+                    label: Text(
+                      _expiryDate == null
+                          ? 'Choisir la date de péremption'
+                          : 'Périme le ${_formatDate(_expiryDate!)}',
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  FilledButton(
+                    onPressed: _expiryDate == null || _saving
+                        ? null
+                        : () => _save(product),
+                    child: const Text('Enregistrer'),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
       ),
     );
   }
