@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nutrifood/screens/product_list_screen.dart';
+import 'package:nutrifood/screens/home_screen.dart';
 
 void main() {
   runApp(const App());
@@ -16,16 +16,7 @@ class App extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
       ),
-      home: Scaffold(
-        appBar: AppBar(title: const Text('NutriFood App')),
-        body: ProductListScreen(),
-        bottomNavigationBar: BottomNavigationBar(
-          items: const [
-            BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-            BottomNavigationBarItem(icon: Icon(Icons.add), label: 'Add'),
-          ],
-        ),
-      ),
+      home: const HomeScreen(),
     );
   }
 }

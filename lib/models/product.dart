@@ -60,4 +60,37 @@ class Product {
       _ => 'https://fr.openfoodfacts.org/images/attributes/dist/nutriscore-unknown-new-en.svg',
     };
   }
+
+  factory Product.fromJson(Map<String, dynamic> json) {
+    final nutriments = json['nutriments'] as Map<String, dynamic>? ?? {};
+    final images = json['selected_images'] as Map<String, dynamic>?;
+    final frontDisplay =
+        ((images?['front'] as Map<String, dynamic>?)?['display']
+            as Map<String, dynamic>?);
+
+    double? nutriment(String key) =>
+        (nutriments['${key}_100g'] as num?)?.toDouble();
+
+    return Product(
+      code: json['code'] as String,
+      name: json['product_name'] as String?,
+      brands: json['brands'] as String?,
+      quantity: json['quantity'] as String?,
+      ingredientsText: json['ingredients_text'] as String?,
+      allergens: (json['allergens_tags'] as List<dynamic>? ?? [])
+          .map((tag) => (tag as String).split(':').last)
+          .toList(),
+      nutriscoreGrade: json['nutriscore_grade'] as String?,
+      ecoscoreGrade: json['ecoscore_grade'] as String?,
+      novaGroup: json['nova_group'] as int?,
+      imageUrl: frontDisplay?['fr'] as String?,
+      energyKcal: nutriment('energy-kcal'),
+      fat: nutriment('fat'),
+      saturatedFat: nutriment('saturated-fat'),
+      carbohydrates: nutriment('carbohydrates'),
+      sugars: nutriment('sugars'),
+      proteins: nutriment('proteins'),
+      salt: nutriment('salt'),
+    );
+  }
 }

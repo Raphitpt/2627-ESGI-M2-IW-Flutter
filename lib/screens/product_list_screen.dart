@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:nutrifood/models/product.dart';
+import 'package:nutrifood/screens/product_detail_screen.dart';
 import 'package:nutrifood/services/fake_product_service.dart';
 import 'package:nutrifood/widgets/product.dart';
 
@@ -33,7 +34,18 @@ class _ProductListScreenState extends State<ProductListScreen> {
         return ListView.builder(
           itemCount: products.length,
           itemBuilder: (BuildContext context, int index) {
-            return ProductCard(product: products[index]);
+            final product = products[index];
+            return ProductCard(
+              product: product,
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ProductDetailScreen(product: product),
+                  ),
+                );
+              },
+            );
           },
         );
       },

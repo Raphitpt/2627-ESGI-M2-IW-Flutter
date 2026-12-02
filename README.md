@@ -1,4 +1,4 @@
-# [Nom de l'application]
+# NutriFood App
 
 > [Une phrase qui résume l'application : à qui elle sert et ce qu'elle permet de faire.]
 
@@ -8,9 +8,9 @@
 
 ## Auteur
 
-| Nom | Prénom | Compte GitHub |
-|-----|--------|---------------|
-| [Nom] | [Prénom] | [@compte] |
+| Nom      | Prénom  | Compte GitHub                          |
+| -------- | ------- | -------------------------------------- |
+| Tiphonet | Raphaël | @Raphitpt(https://github.com/Raphitpt) |
 
 ## Présentation
 
@@ -26,29 +26,30 @@
 
 ## Captures d'écran
 
-| [Écran 1] | [Écran 2] | [Écran 3] |
-|-----------|-----------|-----------|
+| [Écran 1]                                 | [Écran 2]                                 | [Écran 3]                                 |
+| ----------------------------------------- | ----------------------------------------- | ----------------------------------------- |
 | ![[Écran 1]](docs/captures/[fichier].png) | ![[Écran 2]](docs/captures/[fichier].png) | ![[Écran 3]](docs/captures/[fichier].png) |
 
 ## Écrans
 
-| Écran | Rôle | Fichier |
-|-------|------|---------|
+| Écran     | Rôle                          | Fichier                      |
+| --------- | ----------------------------- | ---------------------------- |
 | [Accueil] | [Ce que l'utilisateur y fait] | `lib/screens/[fichier].dart` |
-| [Liste] | [...] | `lib/screens/[fichier].dart` |
-| [Détail] | [...] | `lib/screens/[fichier].dart` |
-| [...] | [...] | `lib/screens/[fichier].dart` |
+| [Liste]   | [...]                         | `lib/screens/[fichier].dart` |
+| [Détail]  | [...]                         | `lib/screens/[fichier].dart` |
+| [...]     | [...]                         | `lib/screens/[fichier].dart` |
 
 ## API utilisée
 
-- **Nom :** [Nom de l'API]
-- **Documentation :** [URL]
-- **Clé nécessaire :** [Oui / Non. Si oui, expliquer comment la fournir sans la commiter.]
+- **Nom :** Open Food Facts (base de données collaborative et ouverte de produits alimentaires)
+- **Documentation :** https://openfoodfacts.github.io/openfoodfacts-server/api/
+- **Clé nécessaire :** Non. L'API est publique et gratuite, sans authentification.
 
-| Méthode | Endpoint | Utilisé dans |
-|---------|----------|--------------|
-| GET | `[/chemin?parametre=valeur]` | `lib/services/[fichier].dart` |
-| GET | `[/chemin/{id}]` | `lib/services/[fichier].dart` |
+| Méthode | Endpoint                                                | Utilisé dans                        |
+| ------- | ------------------------------------------------------- | ----------------------------------- |
+| GET     | `https://world.openfoodfacts.org/api/v3/product/{code}` | `lib/services/product_service.dart` |
+
+La liste des produits est pour l'instant alimentée par des données de test (`lib/services/fake_product_service.dart`). L'écran de détail charge le produit complet (nutriments, allergènes, ingrédients) depuis l'API avec son code-barres.
 
 ## Architecture
 
@@ -66,15 +67,15 @@ lib/
 
 ## Respect des exigences
 
-| N° | Exigence | Où dans le code | Remarque |
-|----|----------|-----------------|----------|
-| E1 | 4 à 5 écrans minimum | [fichiers] | [nombre d'écrans] |
-| E2 | Liste issue d'un webservice | [fichier et widget] | [gestion du chargement et des erreurs] |
-| E3 | Écran de détail pour chaque élément | [fichier] | [ce qui est passé à l'écran] |
-| E4 | État global avec Provider | [fichier] | [données partagées] |
-| E5 | Layouts | [écrans les plus travaillés] | [adaptation aux tailles d'écran] |
-| E6 | Stateful widget qui modifie le rendu | [fichier et widget] | [ce qui change à l'écran] |
-| E7 | Navigation | [fichiers] | [données transmises] |
+| N°  | Exigence                             | Où dans le code              | Remarque                               |
+| --- | ------------------------------------ | ---------------------------- | -------------------------------------- |
+| E1  | 4 à 5 écrans minimum                 | [fichiers]                   | [nombre d'écrans]                      |
+| E2  | Liste issue d'un webservice          | [fichier et widget]          | [gestion du chargement et des erreurs] |
+| E3  | Écran de détail pour chaque élément  | [fichier]                    | [ce qui est passé à l'écran]           |
+| E4  | État global avec Provider            | [fichier]                    | [données partagées]                    |
+| E5  | Layouts                              | [écrans les plus travaillés] | [adaptation aux tailles d'écran]       |
+| E6  | Stateful widget qui modifie le rendu | [fichier et widget]          | [ce qui change à l'écran]              |
+| E7  | Navigation                           | [fichiers]                   | [données transmises]                   |
 
 ## Installation et lancement
 
