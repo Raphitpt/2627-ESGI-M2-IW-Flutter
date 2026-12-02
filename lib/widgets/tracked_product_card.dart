@@ -34,7 +34,19 @@ class TrackedProductCard extends StatelessWidget {
       onDismissed: (direction) {
         context.read<TrackingProvider>().remove(item.id);
       },
-      background: Container(color: Colors.red),
+      background: Container(
+        color: Colors.red,
+        child: Padding(
+          padding: EdgeInsetsGeometry.symmetric(horizontal: 16),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: const [
+              Icon(Icons.delete, color: Colors.white),
+              Text('Delete', style: TextStyle(color: Colors.white)),
+            ],
+          ),
+        ),
+      ),
       child: ListTile(
         leading: item.imageUrl != null
             ? Image.network(item.imageUrl!, width: 56, fit: BoxFit.cover)

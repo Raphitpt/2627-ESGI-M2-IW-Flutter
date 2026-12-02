@@ -10,11 +10,30 @@ class ProductListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final products = context.watch<TrackingProvider>().items;
+    final tracking = context.watch<TrackingProvider>();
+    final products = tracking.items;
+    if (tracking.isLoading) {
+      return const Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircularProgressIndicator(),
+            SizedBox(height: 16),
+            Text('Chargement…'),
+          ],
+        ),
+      );
+    }
+    if (products.isEmpty) {
+      return const Center(
+        child: Text("Aucun produit suivi, scanne un code-barres"),
+      );
+    }
     return ListView.builder(
       itemCount: products.length,
       itemBuilder: (BuildContext context, int index) {
         final product = products[index];
+
         return TrackedProductCard(
           item: product,
           onTap: () {

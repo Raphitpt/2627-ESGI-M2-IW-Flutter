@@ -5,6 +5,8 @@ import 'package:nutrifood/database/app_database.dart';
 import 'package:nutrifood/models/tracked_product.dart';
 
 class TrackingProvider extends ChangeNotifier {
+  bool _isLoading = true;
+
   TrackingProvider(this._db) {
     _subscription = _db.watchTrackedProducts().listen((rows) {
       _items = rows
@@ -18,6 +20,8 @@ class TrackingProvider extends ChangeNotifier {
             ),
           )
           .toList();
+      _isLoading = false;
+      debugPrint('liste reçue : ${rows.length} éléments');
       notifyListeners();
     });
   }
@@ -26,6 +30,7 @@ class TrackingProvider extends ChangeNotifier {
   List<TrackedProduct> _items = [];
 
   List<TrackedProduct> get items => _items;
+  bool get isLoading => _isLoading;
 
   Future<void> add(TrackedProduct product) => _db.addTrackedProduct(product);
   Future<void> remove(String id) => _db.deleteTrackedProduct(id);
