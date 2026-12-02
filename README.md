@@ -1,6 +1,6 @@
-# NutriFood App
+# BonAvant
 
-> [Une phrase qui résume l'application : à qui elle sert et ce qu'elle permet de faire.]
+> BonAvant aide chacun à ne plus gaspiller : il suffit de scanner le code-barres d'un produit pour suivre sa date de péremption et consulter ses informations nutritionnelles.
 
 > **Point de départ du projet Flutter.**
 > Lisez d'abord les [consignes](docs/consignes.md), puis suivez le [guide de démarrage](docs/demarrage.md).

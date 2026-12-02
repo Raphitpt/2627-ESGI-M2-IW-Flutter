@@ -29,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_tabIndex == 0 ? 'NutriFood App' : 'Mes favoris'),
+        title: Text(_tabIndex == 0 ? 'BonAvant' : 'Mes favoris'),
       ),
       body: IndexedStack(
         index: _tabIndex,
