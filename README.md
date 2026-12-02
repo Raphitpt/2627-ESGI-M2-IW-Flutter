@@ -55,15 +55,29 @@ La liste des produits est pour l'instant alimentée par des données de test (`l
 
 ```
 lib/
-├── main.dart
-├── models/      [fichiers]
-├── services/    [fichiers]
-├── providers/   [fichiers]
-├── screens/     [fichiers]
-└── widgets/     [fichiers]
+├── main.dart                         # point d'entrée, MaterialApp et ChangeNotifierProvider
+├── models/
+│   └── product.dart                  # modèle Product, fromJson, couleur et logo du Nutri-Score
+├── services/
+│   ├── product_service.dart          # appel à l'API Open Food Facts (un produit par code-barres)
+│   └── fake_product_service.dart     # données de test pour la liste
+├── providers/
+│   └── favorites_provider.dart       # état global des favoris
+├── screens/
+│   ├── home_screen.dart              # accueil : liste, bouton scanner, barre du bas avec favoris
+│   ├── product_list_screen.dart      # liste des produits (chargement et erreurs)
+│   ├── product_detail_screen.dart    # détail d'un produit chargé depuis l'API
+│   └── scanner_screen.dart           # lecture du code-barres par la caméra
+└── widgets/
+    └── product.dart                  # ProductCard, carte d'un produit dans la liste
 ```
 
-**État global :** [Quel(s) ChangeNotifier, quelles données ils contiennent, quels écrans les lisent ou les modifient.]
+**État global :** `FavoritesProvider` (un `ChangeNotifier`, fourni à toute l'app par un `ChangeNotifierProvider` dans `main.dart`) garde en mémoire l'ensemble des codes-barres des produits favoris. Il expose `count`, `isFavorite(code)` et `toggle(code)`.
+
+- `ProductDetailScreen` le **lit et le modifie** : l'étoile de la barre du haut ajoute ou retire le produit, et sa couleur dépend de l'état.
+- `HomeScreen` le **lit** : la barre du bas affiche un badge avec le nombre de favoris.
+
+Les favoris ne sont pas sauvegardés : ils sont vides à chaque lancement de l'app.
 
 ## Respect des exigences
 

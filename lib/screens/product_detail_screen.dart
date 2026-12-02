@@ -1,7 +1,9 @@
 import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nutrifood/models/product.dart';
+import 'package:nutrifood/providers/favorites_provider.dart';
 import 'package:nutrifood/services/product_service.dart';
+import 'package:provider/provider.dart';
 
 class ProductDetailScreen extends StatefulWidget {
   const ProductDetailScreen({required this.product, super.key});
@@ -13,7 +15,6 @@ class ProductDetailScreen extends StatefulWidget {
 
 class _ProductDetailScreenState extends State<ProductDetailScreen> {
   late Future<Product> _future;
-  bool _isChecked = false;
 
   @override
   void initState() {
@@ -23,17 +24,22 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isFavorite = context.watch<FavoritesProvider>().isFavorite(
+      widget.product.code,
+    );
+
     return Scaffold(
       appBar: AppBar(
         title: Text('Détail du produit'),
         actions: [
           IconButton(
-            onPressed: _isChecked
-                ? () => setState(() => _isChecked = false)
-                : () => setState(() => _isChecked = true),
-            icon: _isChecked
-                ? Icon(Icons.star, color: Colors.amber)
-                : Icon(Icons.star, color: Colors.grey),
+            onPressed: () => context.read<FavoritesProvider>().toggle(
+              widget.product.code,
+            ),
+            icon: Icon(
+              Icons.star,
+              color: isFavorite ? Colors.amber : Colors.grey,
+            ),
           ),
         ],
       ),
