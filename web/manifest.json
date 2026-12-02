@@ -1,11 +1,11 @@
 {
-    "name": "projet_flutter",
-    "short_name": "projet_flutter",
+    "name": "BonAvant",
+    "short_name": "BonAvant",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Suivi des dates de péremption de vos produits.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
