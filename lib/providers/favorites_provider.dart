@@ -5,6 +5,8 @@ class FavoritesProvider extends ChangeNotifier {
 
   int get count => _codes.length;
 
+  List<String> get codes => _codes.toList();
+
   bool isFavorite(String code) => _codes.contains(code);
 
   void toggle(String code) {

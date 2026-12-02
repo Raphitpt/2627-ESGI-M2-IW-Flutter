@@ -1,14 +1,21 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:nutrifood/models/product.dart';
 import 'package:nutrifood/providers/favorites_provider.dart';
-import 'package:provider/provider.dart';
-import 'package:nutrifood/screens/product_detail_screen.dart';
+import 'package:nutrifood/screens/add_tracking_screen.dart';
+import 'package:nutrifood/screens/favorites_screen.dart';
 import 'package:nutrifood/screens/product_list_screen.dart';
 import 'package:nutrifood/screens/scanner_screen.dart';
+import 'package:provider/provider.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int _tabIndex = 0;
 
   Future<void> _playBeep() async {
     final player = AudioPlayer();
@@ -21,28 +28,38 @@ class HomeScreen extends StatelessWidget {
     final favoritesCount = context.watch<FavoritesProvider>().count;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('NutriFood App')),
-      body: const ProductListScreen(),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () async {
-          final code = await Navigator.push<String>(
-            context,
-            MaterialPageRoute(builder: (context) => const ScannerScreen()),
-          );
-          if (code == null) return;
-          _playBeep();
-          if (!context.mounted) return;
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) =>
-                  ProductDetailScreen(product: Product(code: code)),
-            ),
-          );
-        },
-        child: const Icon(Icons.barcode_reader),
+      appBar: AppBar(
+        title: Text(_tabIndex == 0 ? 'NutriFood App' : 'Mes favoris'),
       ),
+      body: IndexedStack(
+        index: _tabIndex,
+        children: const [ProductListScreen(), FavoritesScreen()],
+      ),
+      floatingActionButton: _tabIndex == 0
+          ? FloatingActionButton(
+              onPressed: () async {
+                final code = await Navigator.push<String>(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const ScannerScreen(),
+                  ),
+                );
+                if (code == null) return;
+                _playBeep();
+                if (!context.mounted) return;
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => AddTrackingScreen(code: code),
+                  ),
+                );
+              },
+              child: const Icon(Icons.barcode_reader),
+            )
+          : null,
       bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _tabIndex,
+        onTap: (index) => setState(() => _tabIndex = index),
         items: [
           const BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(

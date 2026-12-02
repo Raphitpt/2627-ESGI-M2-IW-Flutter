@@ -1,0 +1,49 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../models/tracked_product.dart';
+
+class TrackedProductCard extends StatelessWidget {
+  final TrackedProduct item;
+
+  final VoidCallback onTap;
+
+  const TrackedProductCard({
+    super.key,
+    required this.item,
+    required this.onTap,
+  });
+
+  String get _daysText {
+    final days = item.daysLeft;
+    if (days < 0) {
+      final n = -days;
+      return 'Périmé depuis $n jour${n > 1 ? 's' : ''}';
+    }
+    if (days == 0) return "Périme aujourd'hui";
+    return 'Dans $days jour${days > 1 ? 's' : ''}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final status = item.status;
+
+    return Card(
+      child: ListTile(
+        leading: item.imageUrl != null
+            ? Image.network(item.imageUrl!, width: 56, fit: BoxFit.cover)
+            : const Icon(Icons.fastfood),
+        title: Text(item.name ?? 'Produit inconnu'),
+        subtitle: Text(_daysText),
+        trailing: Chip(
+          label: Text(
+            status.label,
+            style: const TextStyle(color: Colors.white),
+          ),
+          backgroundColor: status.color,
+          side: BorderSide.none,
+        ),
+        onTap: onTap,
+      ),
+    );
+  }
+}
