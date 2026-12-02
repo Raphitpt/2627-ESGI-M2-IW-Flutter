@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:nutrifood/providers/tracking_provider.dart';
+import 'package:provider/provider.dart';
 
 import '../models/tracked_product.dart';
 
@@ -27,7 +29,12 @@ class TrackedProductCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final status = item.status;
 
-    return Card(
+    return Dismissible(
+      key: Key(item.id),
+      onDismissed: (direction) {
+        context.read<TrackingProvider>().remove(item.id);
+      },
+      background: Container(color: Colors.red),
       child: ListTile(
         leading: item.imageUrl != null
             ? Image.network(item.imageUrl!, width: 56, fit: BoxFit.cover)
