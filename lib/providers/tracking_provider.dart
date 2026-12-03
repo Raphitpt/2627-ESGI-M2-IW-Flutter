@@ -59,9 +59,6 @@ class TrackingProvider extends ChangeNotifier {
 
   Future<void> waste(String id) => _close(id, TrackingStatus.wasted);
 
-  /// Le `Dismissible` doit disparaître de l'arbre dès le glissement : on
-  /// retire donc le produit de la liste tout de suite, sans attendre que la
-  /// base de données renvoie la nouvelle liste.
   Future<void> _close(String id, TrackingStatus status) {
     _items = _items.where((p) => p.id != id).toList();
     notifyListeners();

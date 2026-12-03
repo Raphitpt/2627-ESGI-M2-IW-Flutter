@@ -4,6 +4,7 @@ import 'package:nutrifood/providers/favorites_provider.dart';
 import 'package:nutrifood/screens/add_tracking_screen.dart';
 import 'package:nutrifood/screens/favorites_screen.dart';
 import 'package:nutrifood/screens/product_list_screen.dart';
+import 'package:nutrifood/screens/recipe_screen.dart';
 import 'package:nutrifood/screens/scanner_screen.dart';
 import 'package:nutrifood/screens/stats_screen.dart';
 import 'package:provider/provider.dart';
@@ -31,7 +32,20 @@ class _HomeScreenState extends State<HomeScreen> {
     final favoritesCount = context.watch<FavoritesProvider>().count;
 
     return Scaffold(
-      appBar: AppBar(title: Text(_titles[_tabIndex])),
+      appBar: AppBar(
+        title: Text(_titles[_tabIndex]),
+        actions: [
+          if (_tabIndex == 0)
+            IconButton(
+              tooltip: 'Que cuisiner ?',
+              icon: const Icon(Icons.restaurant_menu),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const RecipeScreen()),
+              ),
+            ),
+        ],
+      ),
       body: IndexedStack(
         index: _tabIndex,
         children: const [ProductListScreen(), StatsScreen(), FavoritesScreen()],

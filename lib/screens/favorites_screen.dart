@@ -6,7 +6,6 @@ import 'package:nutrifood/services/product_service.dart';
 import 'package:nutrifood/widgets/product.dart';
 import 'package:provider/provider.dart';
 
-/// Liste des produits mis en favori (étoile de l'écran de détail).
 class FavoritesScreen extends StatelessWidget {
   const FavoritesScreen({super.key});
 
@@ -28,8 +27,6 @@ class FavoritesScreen extends StatelessWidget {
   }
 }
 
-/// Les favoris ne gardent que le code-barres : chaque ligne recharge son
-/// produit depuis l'API.
 class _FavoriteTile extends StatefulWidget {
   const _FavoriteTile({required this.code, super.key});
 

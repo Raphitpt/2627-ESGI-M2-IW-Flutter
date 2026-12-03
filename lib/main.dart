@@ -1,3 +1,5 @@
+import 'package:flutter_edge_ai/flutter_edge_ai.dart';
+import 'package:flutter_edge_ai_litertlm/flutter_edge_ai_litertlm.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nutrifood/database/app_database.dart';
 import 'package:nutrifood/providers/favorites_provider.dart';
@@ -6,7 +8,12 @@ import 'package:provider/provider.dart';
 import 'package:nutrifood/screens/home_screen.dart';
 import 'package:nutrifood/theme/app_theme.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await FlutterEdgeAi.initialize(
+    inferenceEngines: const [LiteRtLmEngine()],
+    webStorageMode: WebStorageMode.streaming,
+  );
   runApp(
     MultiProvider(
       providers: [
