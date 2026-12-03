@@ -87,8 +87,8 @@ lib/
 ├── theme/
 │   └── app_theme.dart                 # thèmes clair et sombre
 ├── utils/
-│   ├── webgpu_stub.dart               # test de WebGPU hors du web (toujours vrai)
-│   └── webgpu_web.dart                # test de WebGPU dans le navigateur
+│   ├── chrome_ai_stub.dart            # IA intégrée à Chrome : absente hors web
+│   └── chrome_ai_web.dart             # IA intégrée à Chrome (Prompt API) via JS interop
 └── widgets/
     ├── product.dart                   # ProductCard : carte d'un produit de l'API
     ├── tracked_product_card.dart      # carte d'un produit suivi (glissement mangé ou jeté)

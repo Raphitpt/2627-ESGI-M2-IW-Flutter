@@ -3,8 +3,8 @@ import 'package:flutter_edge_ai_litertlm/flutter_edge_ai_litertlm.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nutrifood/providers/tracking_provider.dart';
-import 'package:nutrifood/utils/webgpu_stub.dart'
-    if (dart.library.js_interop) 'package:nutrifood/utils/webgpu_web.dart';
+import 'package:nutrifood/utils/chrome_ai_stub.dart'
+    if (dart.library.js_interop) 'package:nutrifood/utils/chrome_ai_web.dart';
 import 'package:nutrifood/widgets/recipe_view.dart';
 import 'package:provider/provider.dart';
 
@@ -23,6 +23,18 @@ class _RecipeScreenState extends State<RecipeScreen> {
   String _recipe = '';
   String? _error;
   InferenceModel? _model;
+  // Web uniquement : null = vérification en cours.
+  bool? _chromeAi = kIsWeb ? null : false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (kIsWeb) {
+      chromeAiAvailable().then((ok) {
+        if (mounted) setState(() => _chromeAi = ok);
+      });
+    }
+  }
 
   @override
   void dispose() {
@@ -30,17 +42,40 @@ class _RecipeScreenState extends State<RecipeScreen> {
     super.dispose();
   }
 
-  Future<void> _generate(List<String> ingredients) async {
-    if (!hasWebGpu) {
-      setState(() {
-        _error =
-            "Ton navigateur ne gère pas WebGPU, nécessaire pour l'IA. "
-            'Essaie avec une version récente de Chrome ou Edge.';
-        _step = _Step.error;
-      });
-      return;
+  Future<void> _generateWithChrome(List<String> ingredients) async {
+    setState(() {
+      _step = _Step.installing;
+      _progress = 0;
+      _recipe = '';
+      _error = null;
+    });
+    try {
+      final tokens = chromeAiGenerate(
+        _prompt(ingredients),
+        onProgress: (p) {
+          if (mounted) setState(() => _progress = p);
+        },
+      );
+      await for (final token in tokens) {
+        if (!mounted) return;
+        setState(() {
+          _step = _Step.generating;
+          _recipe += token;
+        });
+      }
+      if (mounted) setState(() => _step = _Step.done);
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _error = '$e';
+          _step = _Step.error;
+        });
+      }
     }
+  }
 
+  Future<void> _generate(List<String> ingredients) async {
+    if (kIsWeb) return _generateWithChrome(ingredients);
     setState(() {
       _step = _Step.installing;
       _progress = 0;
@@ -170,6 +205,47 @@ class _RecipeScreenState extends State<RecipeScreen> {
         .toList();
     final names = soon.map((p) => p.name ?? 'produit').toList();
     final busy = _step == _Step.installing || _step == _Step.generating;
+
+    if (_chromeAi == null) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Que cuisiner ?')),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    if (kIsWeb && _chromeAi == false) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Que cuisiner ?')),
+        body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.devices, size: 48),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Génération de recettes indisponible sur ce navigateur',
+                    style: Theme.of(context).textTheme.titleMedium,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    "L'IA fonctionne directement sur ton appareil. Sur le web, "
+                    "elle utilise le modèle intégré à Chrome, indisponible ici. "
+                    'Ouvre BonAvant avec Chrome sur ordinateur, ou télécharge '
+                    "l'application mobile.",
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
 
     return Scaffold(
       appBar: AppBar(title: const Text('Que cuisiner ?')),
