@@ -42,6 +42,16 @@ class AppDatabase extends _$AppDatabase {
         .watch();
   }
 
+  Stream<List<TrackedProductRow>> watchClosedProducts() {
+    return (select(trackedProducts)
+          ..where((p) => p.status.equals(TrackingStatus.active.name).not())
+          ..orderBy([
+            (p) =>
+                OrderingTerm(expression: p.closedAt, mode: OrderingMode.desc),
+          ]))
+        .watch();
+  }
+
   Future<int> closeTrackedProduct(String id, TrackingStatus status) {
     return (update(trackedProducts)..where((p) => p.id.equals(id))).write(
       TrackedProductsCompanion(

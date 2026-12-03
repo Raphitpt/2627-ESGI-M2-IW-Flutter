@@ -9,28 +9,45 @@ class TrackingProvider extends ChangeNotifier {
 
   TrackingProvider(this._db) {
     _subscription = _db.watchTrackedProducts().listen((rows) {
-      _items = rows
-          .map(
-            (row) => TrackedProduct(
-              id: row.id,
-              code: row.code,
-              expiryDate: row.expiryDate,
-              name: row.name,
-              imageUrl: row.imageUrl,
-              status: TrackingStatus.values.byName(row.status),
-              location: StorageLocation.values.byName(row.location),
-              closedAt: row.closedAt,
-            ),
-          )
-          .toList();
+      _items = rows.map(_fromRow).toList();
       _isLoading = false;
-      debugPrint('liste reçue : ${rows.length} éléments');
+      notifyListeners();
+    });
+    _closedSubscription = _db.watchClosedProducts().listen((rows) {
+      _closed = rows.map(_fromRow).toList();
       notifyListeners();
     });
   }
+
   final AppDatabase _db;
   late final StreamSubscription _subscription;
+  late final StreamSubscription _closedSubscription;
   List<TrackedProduct> _items = [];
+  List<TrackedProduct> _closed = [];
+
+  static TrackedProduct _fromRow(TrackedProductRow row) => TrackedProduct(
+    id: row.id,
+    code: row.code,
+    expiryDate: row.expiryDate,
+    name: row.name,
+    imageUrl: row.imageUrl,
+    status: TrackingStatus.values.byName(row.status),
+    location: StorageLocation.values.byName(row.location),
+    closedAt: row.closedAt,
+  );
+
+  List<TrackedProduct> get closed => _closed;
+
+  int get consumedCount =>
+      _closed.where((p) => p.status == TrackingStatus.consumed).length;
+
+  int get wastedCount =>
+      _closed.where((p) => p.status == TrackingStatus.wasted).length;
+
+  double get wasteRate {
+    final total = consumedCount + wastedCount;
+    return total == 0 ? 0 : wastedCount / total;
+  }
 
   List<TrackedProduct> get items => _items;
   bool get isLoading => _isLoading;
@@ -49,6 +66,7 @@ class TrackingProvider extends ChangeNotifier {
   @override
   void dispose() {
     _subscription.cancel();
+    _closedSubscription.cancel();
     super.dispose();
   }
 }

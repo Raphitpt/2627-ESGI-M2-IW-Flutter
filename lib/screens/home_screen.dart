@@ -5,6 +5,7 @@ import 'package:nutrifood/screens/add_tracking_screen.dart';
 import 'package:nutrifood/screens/favorites_screen.dart';
 import 'package:nutrifood/screens/product_list_screen.dart';
 import 'package:nutrifood/screens/scanner_screen.dart';
+import 'package:nutrifood/screens/stats_screen.dart';
 import 'package:provider/provider.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -17,6 +18,8 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _tabIndex = 0;
 
+  static const _titles = ['BonAvant', 'Mon bilan', 'Mes favoris'];
+
   Future<void> _playBeep() async {
     final player = AudioPlayer();
     player.onPlayerComplete.first.then((_) => player.dispose());
@@ -28,12 +31,10 @@ class _HomeScreenState extends State<HomeScreen> {
     final favoritesCount = context.watch<FavoritesProvider>().count;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(_tabIndex == 0 ? 'BonAvant' : 'Mes favoris'),
-      ),
+      appBar: AppBar(title: Text(_titles[_tabIndex])),
       body: IndexedStack(
         index: _tabIndex,
-        children: const [ProductListScreen(), FavoritesScreen()],
+        children: const [ProductListScreen(), StatsScreen(), FavoritesScreen()],
       ),
       floatingActionButton: _tabIndex == 0
           ? FloatingActionButton(
@@ -62,6 +63,10 @@ class _HomeScreenState extends State<HomeScreen> {
         onTap: (index) => setState(() => _tabIndex = index),
         items: [
           const BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          const BottomNavigationBarItem(
+            icon: Icon(Icons.bar_chart),
+            label: 'Bilan',
+          ),
           BottomNavigationBarItem(
             icon: Badge(
               isLabelVisible: favoritesCount > 0,

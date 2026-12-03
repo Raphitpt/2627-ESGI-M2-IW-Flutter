@@ -33,9 +33,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         title: Text('Détail du produit'),
         actions: [
           IconButton(
-            onPressed: () => context.read<FavoritesProvider>().toggle(
-              widget.product.code,
-            ),
+            onPressed: () =>
+                context.read<FavoritesProvider>().toggle(widget.product.code),
             icon: Icon(
               Icons.star,
               color: isFavorite ? Colors.amber : Colors.grey,
