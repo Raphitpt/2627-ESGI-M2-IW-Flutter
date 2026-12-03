@@ -52,7 +52,20 @@ class TrackedProductCard extends StatelessWidget {
             ? Image.network(item.imageUrl!, width: 56, fit: BoxFit.cover)
             : const Icon(Icons.fastfood),
         title: Text(item.name ?? 'Produit inconnu'),
-        subtitle: Text(_daysText),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(_daysText),
+            const SizedBox(height: 2),
+            Row(
+              children: [
+                Icon(item.location.icon.icon, size: 14),
+                const SizedBox(width: 4),
+                Text(item.location.label),
+              ],
+            ),
+          ],
+        ),
         trailing: Chip(
           label: Text(
             status.label,

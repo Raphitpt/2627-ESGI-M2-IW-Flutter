@@ -17,6 +17,7 @@ class AddTrackingScreen extends StatefulWidget {
 class _AddTrackingScreenState extends State<AddTrackingScreen> {
   late Future<Product> _future;
   DateTime? _expiryDate;
+  StorageLocation _location = StorageLocation.closet;
   bool _saving = false;
 
   @override
@@ -54,7 +55,7 @@ class _AddTrackingScreenState extends State<AddTrackingScreen> {
         name: product.name,
         imageUrl: product.imageUrl,
         status: 'active',
-        location: StorageLocation.closet,
+        location: _location,
         expiryDate: expiryDate,
       ),
     );
@@ -96,6 +97,25 @@ class _AddTrackingScreenState extends State<AddTrackingScreen> {
                   ),
                   if (product.brands != null) Text(product.brands!),
                   const SizedBox(height: 24),
+                  Text(
+                    'Où est-il rangé ?',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final location in StorageLocation.values)
+                        ChoiceChip(
+                          avatar: location.icon,
+                          label: Text(location.label),
+                          selected: _location == location,
+                          onSelected: (_) =>
+                              setState(() => _location = location),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
                   OutlinedButton.icon(
                     onPressed: _pickDate,
                     icon: const Icon(Icons.event),
