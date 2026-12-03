@@ -55,11 +55,18 @@ class TrackingProvider extends ChangeNotifier {
   Future<void> add(TrackedProduct product) => _db.addTrackedProduct(product);
   Future<void> remove(String id) => _db.deleteTrackedProduct(id);
 
-  Future<void> consume(String id) =>
-      _db.closeTrackedProduct(id, TrackingStatus.consumed);
+  Future<void> consume(String id) => _close(id, TrackingStatus.consumed);
 
-  Future<void> waste(String id) =>
-      _db.closeTrackedProduct(id, TrackingStatus.wasted);
+  Future<void> waste(String id) => _close(id, TrackingStatus.wasted);
+
+  /// Le `Dismissible` doit disparaître de l'arbre dès le glissement : on
+  /// retire donc le produit de la liste tout de suite, sans attendre que la
+  /// base de données renvoie la nouvelle liste.
+  Future<void> _close(String id, TrackingStatus status) {
+    _items = _items.where((p) => p.id != id).toList();
+    notifyListeners();
+    return _db.closeTrackedProduct(id, status);
+  }
 
   Future<void> reopen(String id) => _db.reopenTrackedProduct(id);
 
