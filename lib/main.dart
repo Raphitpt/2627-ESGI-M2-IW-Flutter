@@ -6,6 +6,7 @@ import 'package:nutrifood/providers/favorites_provider.dart';
 import 'package:nutrifood/providers/tracking_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:nutrifood/screens/home_screen.dart';
+import 'package:nutrifood/theme/app_theme.dart';
 
 void main() {
   runApp(
@@ -39,9 +40,9 @@ class App extends StatelessWidget {
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
       ],
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
-      ),
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.system,
       home: const HomeScreen(),
     );
   }
