@@ -8,6 +8,9 @@ class TrackedProducts extends Table {
   TextColumn get imageUrl => text().nullable()();
   TextColumn get status => text().withDefault(const Constant('active'))();
 
+  /// Où le produit est rangé : fridge, freezer ou pantry.
+  TextColumn get location => text().withDefault(const Constant('pantry'))();
+
   DateTimeColumn get closedAt => dateTime().nullable()();
   DateTimeColumn get expiryDate => dateTime()();
 

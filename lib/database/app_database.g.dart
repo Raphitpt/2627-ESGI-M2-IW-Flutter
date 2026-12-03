@@ -57,6 +57,18 @@ class $TrackedProductsTable extends TrackedProducts
     requiredDuringInsert: false,
     defaultValue: const Constant('active'),
   );
+  static const VerificationMeta _locationMeta = const VerificationMeta(
+    'location',
+  );
+  @override
+  late final GeneratedColumn<String> location = GeneratedColumn<String>(
+    'location',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('pantry'),
+  );
   static const VerificationMeta _closedAtMeta = const VerificationMeta(
     'closedAt',
   );
@@ -86,6 +98,7 @@ class $TrackedProductsTable extends TrackedProducts
     name,
     imageUrl,
     status,
+    location,
     closedAt,
     expiryDate,
   ];
@@ -132,6 +145,12 @@ class $TrackedProductsTable extends TrackedProducts
         status.isAcceptableOrUnknown(data['status']!, _statusMeta),
       );
     }
+    if (data.containsKey('location')) {
+      context.handle(
+        _locationMeta,
+        location.isAcceptableOrUnknown(data['location']!, _locationMeta),
+      );
+    }
     if (data.containsKey('closed_at')) {
       context.handle(
         _closedAtMeta,
@@ -175,6 +194,10 @@ class $TrackedProductsTable extends TrackedProducts
         DriftSqlType.string,
         data['${effectivePrefix}status'],
       )!,
+      location: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}location'],
+      )!,
       closedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}closed_at'],
@@ -199,6 +222,9 @@ class TrackedProductRow extends DataClass
   final String? name;
   final String? imageUrl;
   final String status;
+
+  /// Où le produit est rangé : fridge, freezer ou pantry.
+  final String location;
   final DateTime? closedAt;
   final DateTime expiryDate;
   const TrackedProductRow({
@@ -207,6 +233,7 @@ class TrackedProductRow extends DataClass
     this.name,
     this.imageUrl,
     required this.status,
+    required this.location,
     this.closedAt,
     required this.expiryDate,
   });
@@ -222,6 +249,7 @@ class TrackedProductRow extends DataClass
       map['image_url'] = Variable<String>(imageUrl);
     }
     map['status'] = Variable<String>(status);
+    map['location'] = Variable<String>(location);
     if (!nullToAbsent || closedAt != null) {
       map['closed_at'] = Variable<DateTime>(closedAt);
     }
@@ -238,6 +266,7 @@ class TrackedProductRow extends DataClass
           ? const Value.absent()
           : Value(imageUrl),
       status: Value(status),
+      location: Value(location),
       closedAt: closedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(closedAt),
@@ -256,6 +285,7 @@ class TrackedProductRow extends DataClass
       name: serializer.fromJson<String?>(json['name']),
       imageUrl: serializer.fromJson<String?>(json['imageUrl']),
       status: serializer.fromJson<String>(json['status']),
+      location: serializer.fromJson<String>(json['location']),
       closedAt: serializer.fromJson<DateTime?>(json['closedAt']),
       expiryDate: serializer.fromJson<DateTime>(json['expiryDate']),
     );
@@ -269,6 +299,7 @@ class TrackedProductRow extends DataClass
       'name': serializer.toJson<String?>(name),
       'imageUrl': serializer.toJson<String?>(imageUrl),
       'status': serializer.toJson<String>(status),
+      'location': serializer.toJson<String>(location),
       'closedAt': serializer.toJson<DateTime?>(closedAt),
       'expiryDate': serializer.toJson<DateTime>(expiryDate),
     };
@@ -280,6 +311,7 @@ class TrackedProductRow extends DataClass
     Value<String?> name = const Value.absent(),
     Value<String?> imageUrl = const Value.absent(),
     String? status,
+    String? location,
     Value<DateTime?> closedAt = const Value.absent(),
     DateTime? expiryDate,
   }) => TrackedProductRow(
@@ -288,6 +320,7 @@ class TrackedProductRow extends DataClass
     name: name.present ? name.value : this.name,
     imageUrl: imageUrl.present ? imageUrl.value : this.imageUrl,
     status: status ?? this.status,
+    location: location ?? this.location,
     closedAt: closedAt.present ? closedAt.value : this.closedAt,
     expiryDate: expiryDate ?? this.expiryDate,
   );
@@ -298,6 +331,7 @@ class TrackedProductRow extends DataClass
       name: data.name.present ? data.name.value : this.name,
       imageUrl: data.imageUrl.present ? data.imageUrl.value : this.imageUrl,
       status: data.status.present ? data.status.value : this.status,
+      location: data.location.present ? data.location.value : this.location,
       closedAt: data.closedAt.present ? data.closedAt.value : this.closedAt,
       expiryDate: data.expiryDate.present
           ? data.expiryDate.value
@@ -313,6 +347,7 @@ class TrackedProductRow extends DataClass
           ..write('name: $name, ')
           ..write('imageUrl: $imageUrl, ')
           ..write('status: $status, ')
+          ..write('location: $location, ')
           ..write('closedAt: $closedAt, ')
           ..write('expiryDate: $expiryDate')
           ..write(')'))
@@ -320,8 +355,16 @@ class TrackedProductRow extends DataClass
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, code, name, imageUrl, status, closedAt, expiryDate);
+  int get hashCode => Object.hash(
+    id,
+    code,
+    name,
+    imageUrl,
+    status,
+    location,
+    closedAt,
+    expiryDate,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -331,6 +374,7 @@ class TrackedProductRow extends DataClass
           other.name == this.name &&
           other.imageUrl == this.imageUrl &&
           other.status == this.status &&
+          other.location == this.location &&
           other.closedAt == this.closedAt &&
           other.expiryDate == this.expiryDate);
 }
@@ -341,6 +385,7 @@ class TrackedProductsCompanion extends UpdateCompanion<TrackedProductRow> {
   final Value<String?> name;
   final Value<String?> imageUrl;
   final Value<String> status;
+  final Value<String> location;
   final Value<DateTime?> closedAt;
   final Value<DateTime> expiryDate;
   final Value<int> rowid;
@@ -350,6 +395,7 @@ class TrackedProductsCompanion extends UpdateCompanion<TrackedProductRow> {
     this.name = const Value.absent(),
     this.imageUrl = const Value.absent(),
     this.status = const Value.absent(),
+    this.location = const Value.absent(),
     this.closedAt = const Value.absent(),
     this.expiryDate = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -360,6 +406,7 @@ class TrackedProductsCompanion extends UpdateCompanion<TrackedProductRow> {
     this.name = const Value.absent(),
     this.imageUrl = const Value.absent(),
     this.status = const Value.absent(),
+    this.location = const Value.absent(),
     this.closedAt = const Value.absent(),
     required DateTime expiryDate,
     this.rowid = const Value.absent(),
@@ -372,6 +419,7 @@ class TrackedProductsCompanion extends UpdateCompanion<TrackedProductRow> {
     Expression<String>? name,
     Expression<String>? imageUrl,
     Expression<String>? status,
+    Expression<String>? location,
     Expression<DateTime>? closedAt,
     Expression<DateTime>? expiryDate,
     Expression<int>? rowid,
@@ -382,6 +430,7 @@ class TrackedProductsCompanion extends UpdateCompanion<TrackedProductRow> {
       if (name != null) 'name': name,
       if (imageUrl != null) 'image_url': imageUrl,
       if (status != null) 'status': status,
+      if (location != null) 'location': location,
       if (closedAt != null) 'closed_at': closedAt,
       if (expiryDate != null) 'expiry_date': expiryDate,
       if (rowid != null) 'rowid': rowid,
@@ -394,6 +443,7 @@ class TrackedProductsCompanion extends UpdateCompanion<TrackedProductRow> {
     Value<String?>? name,
     Value<String?>? imageUrl,
     Value<String>? status,
+    Value<String>? location,
     Value<DateTime?>? closedAt,
     Value<DateTime>? expiryDate,
     Value<int>? rowid,
@@ -404,6 +454,7 @@ class TrackedProductsCompanion extends UpdateCompanion<TrackedProductRow> {
       name: name ?? this.name,
       imageUrl: imageUrl ?? this.imageUrl,
       status: status ?? this.status,
+      location: location ?? this.location,
       closedAt: closedAt ?? this.closedAt,
       expiryDate: expiryDate ?? this.expiryDate,
       rowid: rowid ?? this.rowid,
@@ -428,6 +479,9 @@ class TrackedProductsCompanion extends UpdateCompanion<TrackedProductRow> {
     if (status.present) {
       map['status'] = Variable<String>(status.value);
     }
+    if (location.present) {
+      map['location'] = Variable<String>(location.value);
+    }
     if (closedAt.present) {
       map['closed_at'] = Variable<DateTime>(closedAt.value);
     }
@@ -448,6 +502,7 @@ class TrackedProductsCompanion extends UpdateCompanion<TrackedProductRow> {
           ..write('name: $name, ')
           ..write('imageUrl: $imageUrl, ')
           ..write('status: $status, ')
+          ..write('location: $location, ')
           ..write('closedAt: $closedAt, ')
           ..write('expiryDate: $expiryDate, ')
           ..write('rowid: $rowid')
@@ -476,6 +531,7 @@ typedef $$TrackedProductsTableCreateCompanionBuilder =
       Value<String?> name,
       Value<String?> imageUrl,
       Value<String> status,
+      Value<String> location,
       Value<DateTime?> closedAt,
       required DateTime expiryDate,
       Value<int> rowid,
@@ -487,6 +543,7 @@ typedef $$TrackedProductsTableUpdateCompanionBuilder =
       Value<String?> name,
       Value<String?> imageUrl,
       Value<String> status,
+      Value<String> location,
       Value<DateTime?> closedAt,
       Value<DateTime> expiryDate,
       Value<int> rowid,
@@ -523,6 +580,11 @@ class $$TrackedProductsTableFilterComposer
 
   ColumnFilters<String> get status => $composableBuilder(
     column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get location => $composableBuilder(
+    column: $table.location,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -571,6 +633,11 @@ class $$TrackedProductsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get location => $composableBuilder(
+    column: $table.location,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get closedAt => $composableBuilder(
     column: $table.closedAt,
     builder: (column) => ColumnOrderings(column),
@@ -605,6 +672,9 @@ class $$TrackedProductsTableAnnotationComposer
 
   GeneratedColumn<String> get status =>
       $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get location =>
+      $composableBuilder(column: $table.location, builder: (column) => column);
 
   GeneratedColumn<DateTime> get closedAt =>
       $composableBuilder(column: $table.closedAt, builder: (column) => column);
@@ -657,6 +727,7 @@ class $$TrackedProductsTableTableManager
                 Value<String?> name = const Value.absent(),
                 Value<String?> imageUrl = const Value.absent(),
                 Value<String> status = const Value.absent(),
+                Value<String> location = const Value.absent(),
                 Value<DateTime?> closedAt = const Value.absent(),
                 Value<DateTime> expiryDate = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -666,6 +737,7 @@ class $$TrackedProductsTableTableManager
                 name: name,
                 imageUrl: imageUrl,
                 status: status,
+                location: location,
                 closedAt: closedAt,
                 expiryDate: expiryDate,
                 rowid: rowid,
@@ -677,6 +749,7 @@ class $$TrackedProductsTableTableManager
                 Value<String?> name = const Value.absent(),
                 Value<String?> imageUrl = const Value.absent(),
                 Value<String> status = const Value.absent(),
+                Value<String> location = const Value.absent(),
                 Value<DateTime?> closedAt = const Value.absent(),
                 required DateTime expiryDate,
                 Value<int> rowid = const Value.absent(),
@@ -686,6 +759,7 @@ class $$TrackedProductsTableTableManager
                 name: name,
                 imageUrl: imageUrl,
                 status: status,
+                location: location,
                 closedAt: closedAt,
                 expiryDate: expiryDate,
                 rowid: rowid,

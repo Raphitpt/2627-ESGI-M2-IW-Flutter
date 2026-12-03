@@ -20,7 +20,7 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -28,6 +28,9 @@ class AppDatabase extends _$AppDatabase {
       if (from < 2) {
         await m.addColumn(trackedProducts, trackedProducts.status);
         await m.addColumn(trackedProducts, trackedProducts.closedAt);
+      }
+      if (from < 3) {
+        await m.addColumn(trackedProducts, trackedProducts.location);
       }
     },
   );
