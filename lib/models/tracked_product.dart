@@ -11,6 +11,8 @@ enum ExpiryStatus {
   final Color color;
 }
 
+enum TrackingStatus { active, consumed, wasted }
+
 enum StorageLocation {
   fridge('Frigo', Icon(Icons.kitchen)),
   freeze('Congélateur', Icon(Icons.ac_unit)),
@@ -27,7 +29,7 @@ class TrackedProduct {
   final String code;
   final String? name;
   final String? imageUrl;
-  final String status;
+  final TrackingStatus status;
   final StorageLocation location;
   final DateTime? closedAt;
   final DateTime expiryDate;

@@ -25,6 +25,26 @@ class TrackedProductCard extends StatelessWidget {
     return 'Dans $days jour${days > 1 ? 's' : ''}';
   }
 
+  Widget _swipeBackground({
+    required Color color,
+    required IconData icon,
+    required String label,
+    required Alignment alignment,
+  }) {
+    return Container(
+      color: color,
+      alignment: alignment,
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, color: Colors.white),
+          Text(label, style: const TextStyle(color: Colors.white)),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final status = item.expiryStatus;
@@ -32,20 +52,41 @@ class TrackedProductCard extends StatelessWidget {
     return Dismissible(
       key: Key(item.id),
       onDismissed: (direction) {
-        context.read<TrackingProvider>().remove(item.id);
+        final tracking = context.read<TrackingProvider>();
+        final messenger = ScaffoldMessenger.of(context);
+        final consumed = direction == DismissDirection.startToEnd;
+
+        if (consumed) {
+          tracking.consume(item.id);
+        } else {
+          tracking.waste(item.id);
+        }
+
+        messenger
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                consumed ? 'Marqué comme mangé' : 'Marqué comme jeté',
+              ),
+              action: SnackBarAction(
+                label: 'Annuler',
+                onPressed: () => tracking.reopen(item.id),
+              ),
+            ),
+          );
       },
-      background: Container(
-        color: Colors.red,
-        child: Padding(
-          padding: EdgeInsetsGeometry.symmetric(horizontal: 16),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: const [
-              Icon(Icons.delete, color: Colors.white),
-              Text('Delete', style: TextStyle(color: Colors.white)),
-            ],
-          ),
-        ),
+      background: _swipeBackground(
+        color: const Color(0xFF038141),
+        icon: Icons.check,
+        label: 'Mangé',
+        alignment: Alignment.centerLeft,
+      ),
+      secondaryBackground: _swipeBackground(
+        color: const Color(0xFFE63E11),
+        icon: Icons.delete,
+        label: 'Jeté',
+        alignment: Alignment.centerRight,
       ),
       child: ListTile(
         leading: item.imageUrl != null

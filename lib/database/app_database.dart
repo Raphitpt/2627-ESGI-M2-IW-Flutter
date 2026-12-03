@@ -36,9 +36,28 @@ class AppDatabase extends _$AppDatabase {
   );
 
   Stream<List<TrackedProductRow>> watchTrackedProducts() {
-    return (select(
-      trackedProducts,
-    )..orderBy([(p) => OrderingTerm.asc(p.expiryDate)])).watch();
+    return (select(trackedProducts)
+          ..where((p) => p.status.equals(TrackingStatus.active.name))
+          ..orderBy([(p) => OrderingTerm.asc(p.expiryDate)]))
+        .watch();
+  }
+
+  Future<int> closeTrackedProduct(String id, TrackingStatus status) {
+    return (update(trackedProducts)..where((p) => p.id.equals(id))).write(
+      TrackedProductsCompanion(
+        status: Value(status.name),
+        closedAt: Value(DateTime.now()),
+      ),
+    );
+  }
+
+  Future<int> reopenTrackedProduct(String id) {
+    return (update(trackedProducts)..where((p) => p.id.equals(id))).write(
+      TrackedProductsCompanion(
+        status: Value(TrackingStatus.active.name),
+        closedAt: const Value(null),
+      ),
+    );
   }
 
   Future<void> addTrackedProduct(TrackedProduct product) {
@@ -49,7 +68,7 @@ class AppDatabase extends _$AppDatabase {
         expiryDate: product.expiryDate,
         name: Value(product.name),
         imageUrl: Value(product.imageUrl),
-        status: Value(product.status),
+        status: Value(product.status.name),
         location: Value(product.location.name),
       ),
     );

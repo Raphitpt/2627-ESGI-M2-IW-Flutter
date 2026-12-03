@@ -17,7 +17,7 @@ class TrackingProvider extends ChangeNotifier {
               expiryDate: row.expiryDate,
               name: row.name,
               imageUrl: row.imageUrl,
-              status: row.status,
+              status: TrackingStatus.values.byName(row.status),
               location: StorageLocation.values.byName(row.location),
               closedAt: row.closedAt,
             ),
@@ -37,6 +37,14 @@ class TrackingProvider extends ChangeNotifier {
 
   Future<void> add(TrackedProduct product) => _db.addTrackedProduct(product);
   Future<void> remove(String id) => _db.deleteTrackedProduct(id);
+
+  Future<void> consume(String id) =>
+      _db.closeTrackedProduct(id, TrackingStatus.consumed);
+
+  Future<void> waste(String id) =>
+      _db.closeTrackedProduct(id, TrackingStatus.wasted);
+
+  Future<void> reopen(String id) => _db.reopenTrackedProduct(id);
 
   @override
   void dispose() {
