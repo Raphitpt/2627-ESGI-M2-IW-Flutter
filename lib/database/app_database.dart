@@ -20,7 +20,17 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (Migrator m, int from, int to) async {
+      if (from < 2) {
+        await m.addColumn(trackedProducts, trackedProducts.status);
+        await m.addColumn(trackedProducts, trackedProducts.closedAt);
+      }
+    },
+  );
 
   Stream<List<TrackedProductRow>> watchTrackedProducts() {
     return (select(

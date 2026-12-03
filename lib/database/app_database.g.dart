@@ -47,6 +47,27 @@ class $TrackedProductsTable extends TrackedProducts
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('active'),
+  );
+  static const VerificationMeta _closedAtMeta = const VerificationMeta(
+    'closedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> closedAt = GeneratedColumn<DateTime>(
+    'closed_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _expiryDateMeta = const VerificationMeta(
     'expiryDate',
   );
@@ -59,7 +80,15 @@ class $TrackedProductsTable extends TrackedProducts
     requiredDuringInsert: true,
   );
   @override
-  List<GeneratedColumn> get $columns => [id, code, name, imageUrl, expiryDate];
+  List<GeneratedColumn> get $columns => [
+    id,
+    code,
+    name,
+    imageUrl,
+    status,
+    closedAt,
+    expiryDate,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -97,6 +126,18 @@ class $TrackedProductsTable extends TrackedProducts
         imageUrl.isAcceptableOrUnknown(data['image_url']!, _imageUrlMeta),
       );
     }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('closed_at')) {
+      context.handle(
+        _closedAtMeta,
+        closedAt.isAcceptableOrUnknown(data['closed_at']!, _closedAtMeta),
+      );
+    }
     if (data.containsKey('expiry_date')) {
       context.handle(
         _expiryDateMeta,
@@ -130,6 +171,14 @@ class $TrackedProductsTable extends TrackedProducts
         DriftSqlType.string,
         data['${effectivePrefix}image_url'],
       ),
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      closedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}closed_at'],
+      ),
       expiryDate: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}expiry_date'],
@@ -145,22 +194,20 @@ class $TrackedProductsTable extends TrackedProducts
 
 class TrackedProductRow extends DataClass
     implements Insertable<TrackedProductRow> {
-  /// Identifiant unique de ce suivi (le même code-barres peut apparaître
-  /// plusieurs fois avec des dates différentes).
   final String id;
-
-  /// Code-barres, pour rouvrir le détail via l'API.
   final String code;
-
-  /// Copies du nom et de l'image au moment du scan.
   final String? name;
   final String? imageUrl;
+  final String status;
+  final DateTime? closedAt;
   final DateTime expiryDate;
   const TrackedProductRow({
     required this.id,
     required this.code,
     this.name,
     this.imageUrl,
+    required this.status,
+    this.closedAt,
     required this.expiryDate,
   });
   @override
@@ -174,6 +221,10 @@ class TrackedProductRow extends DataClass
     if (!nullToAbsent || imageUrl != null) {
       map['image_url'] = Variable<String>(imageUrl);
     }
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || closedAt != null) {
+      map['closed_at'] = Variable<DateTime>(closedAt);
+    }
     map['expiry_date'] = Variable<DateTime>(expiryDate);
     return map;
   }
@@ -186,6 +237,10 @@ class TrackedProductRow extends DataClass
       imageUrl: imageUrl == null && nullToAbsent
           ? const Value.absent()
           : Value(imageUrl),
+      status: Value(status),
+      closedAt: closedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(closedAt),
       expiryDate: Value(expiryDate),
     );
   }
@@ -200,6 +255,8 @@ class TrackedProductRow extends DataClass
       code: serializer.fromJson<String>(json['code']),
       name: serializer.fromJson<String?>(json['name']),
       imageUrl: serializer.fromJson<String?>(json['imageUrl']),
+      status: serializer.fromJson<String>(json['status']),
+      closedAt: serializer.fromJson<DateTime?>(json['closedAt']),
       expiryDate: serializer.fromJson<DateTime>(json['expiryDate']),
     );
   }
@@ -211,6 +268,8 @@ class TrackedProductRow extends DataClass
       'code': serializer.toJson<String>(code),
       'name': serializer.toJson<String?>(name),
       'imageUrl': serializer.toJson<String?>(imageUrl),
+      'status': serializer.toJson<String>(status),
+      'closedAt': serializer.toJson<DateTime?>(closedAt),
       'expiryDate': serializer.toJson<DateTime>(expiryDate),
     };
   }
@@ -220,12 +279,16 @@ class TrackedProductRow extends DataClass
     String? code,
     Value<String?> name = const Value.absent(),
     Value<String?> imageUrl = const Value.absent(),
+    String? status,
+    Value<DateTime?> closedAt = const Value.absent(),
     DateTime? expiryDate,
   }) => TrackedProductRow(
     id: id ?? this.id,
     code: code ?? this.code,
     name: name.present ? name.value : this.name,
     imageUrl: imageUrl.present ? imageUrl.value : this.imageUrl,
+    status: status ?? this.status,
+    closedAt: closedAt.present ? closedAt.value : this.closedAt,
     expiryDate: expiryDate ?? this.expiryDate,
   );
   TrackedProductRow copyWithCompanion(TrackedProductsCompanion data) {
@@ -234,6 +297,8 @@ class TrackedProductRow extends DataClass
       code: data.code.present ? data.code.value : this.code,
       name: data.name.present ? data.name.value : this.name,
       imageUrl: data.imageUrl.present ? data.imageUrl.value : this.imageUrl,
+      status: data.status.present ? data.status.value : this.status,
+      closedAt: data.closedAt.present ? data.closedAt.value : this.closedAt,
       expiryDate: data.expiryDate.present
           ? data.expiryDate.value
           : this.expiryDate,
@@ -247,13 +312,16 @@ class TrackedProductRow extends DataClass
           ..write('code: $code, ')
           ..write('name: $name, ')
           ..write('imageUrl: $imageUrl, ')
+          ..write('status: $status, ')
+          ..write('closedAt: $closedAt, ')
           ..write('expiryDate: $expiryDate')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, code, name, imageUrl, expiryDate);
+  int get hashCode =>
+      Object.hash(id, code, name, imageUrl, status, closedAt, expiryDate);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -262,6 +330,8 @@ class TrackedProductRow extends DataClass
           other.code == this.code &&
           other.name == this.name &&
           other.imageUrl == this.imageUrl &&
+          other.status == this.status &&
+          other.closedAt == this.closedAt &&
           other.expiryDate == this.expiryDate);
 }
 
@@ -270,6 +340,8 @@ class TrackedProductsCompanion extends UpdateCompanion<TrackedProductRow> {
   final Value<String> code;
   final Value<String?> name;
   final Value<String?> imageUrl;
+  final Value<String> status;
+  final Value<DateTime?> closedAt;
   final Value<DateTime> expiryDate;
   final Value<int> rowid;
   const TrackedProductsCompanion({
@@ -277,6 +349,8 @@ class TrackedProductsCompanion extends UpdateCompanion<TrackedProductRow> {
     this.code = const Value.absent(),
     this.name = const Value.absent(),
     this.imageUrl = const Value.absent(),
+    this.status = const Value.absent(),
+    this.closedAt = const Value.absent(),
     this.expiryDate = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -285,6 +359,8 @@ class TrackedProductsCompanion extends UpdateCompanion<TrackedProductRow> {
     required String code,
     this.name = const Value.absent(),
     this.imageUrl = const Value.absent(),
+    this.status = const Value.absent(),
+    this.closedAt = const Value.absent(),
     required DateTime expiryDate,
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -295,6 +371,8 @@ class TrackedProductsCompanion extends UpdateCompanion<TrackedProductRow> {
     Expression<String>? code,
     Expression<String>? name,
     Expression<String>? imageUrl,
+    Expression<String>? status,
+    Expression<DateTime>? closedAt,
     Expression<DateTime>? expiryDate,
     Expression<int>? rowid,
   }) {
@@ -303,6 +381,8 @@ class TrackedProductsCompanion extends UpdateCompanion<TrackedProductRow> {
       if (code != null) 'code': code,
       if (name != null) 'name': name,
       if (imageUrl != null) 'image_url': imageUrl,
+      if (status != null) 'status': status,
+      if (closedAt != null) 'closed_at': closedAt,
       if (expiryDate != null) 'expiry_date': expiryDate,
       if (rowid != null) 'rowid': rowid,
     });
@@ -313,6 +393,8 @@ class TrackedProductsCompanion extends UpdateCompanion<TrackedProductRow> {
     Value<String>? code,
     Value<String?>? name,
     Value<String?>? imageUrl,
+    Value<String>? status,
+    Value<DateTime?>? closedAt,
     Value<DateTime>? expiryDate,
     Value<int>? rowid,
   }) {
@@ -321,6 +403,8 @@ class TrackedProductsCompanion extends UpdateCompanion<TrackedProductRow> {
       code: code ?? this.code,
       name: name ?? this.name,
       imageUrl: imageUrl ?? this.imageUrl,
+      status: status ?? this.status,
+      closedAt: closedAt ?? this.closedAt,
       expiryDate: expiryDate ?? this.expiryDate,
       rowid: rowid ?? this.rowid,
     );
@@ -341,6 +425,12 @@ class TrackedProductsCompanion extends UpdateCompanion<TrackedProductRow> {
     if (imageUrl.present) {
       map['image_url'] = Variable<String>(imageUrl.value);
     }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (closedAt.present) {
+      map['closed_at'] = Variable<DateTime>(closedAt.value);
+    }
     if (expiryDate.present) {
       map['expiry_date'] = Variable<DateTime>(expiryDate.value);
     }
@@ -357,6 +447,8 @@ class TrackedProductsCompanion extends UpdateCompanion<TrackedProductRow> {
           ..write('code: $code, ')
           ..write('name: $name, ')
           ..write('imageUrl: $imageUrl, ')
+          ..write('status: $status, ')
+          ..write('closedAt: $closedAt, ')
           ..write('expiryDate: $expiryDate, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -383,6 +475,8 @@ typedef $$TrackedProductsTableCreateCompanionBuilder =
       required String code,
       Value<String?> name,
       Value<String?> imageUrl,
+      Value<String> status,
+      Value<DateTime?> closedAt,
       required DateTime expiryDate,
       Value<int> rowid,
     });
@@ -392,6 +486,8 @@ typedef $$TrackedProductsTableUpdateCompanionBuilder =
       Value<String> code,
       Value<String?> name,
       Value<String?> imageUrl,
+      Value<String> status,
+      Value<DateTime?> closedAt,
       Value<DateTime> expiryDate,
       Value<int> rowid,
     });
@@ -422,6 +518,16 @@ class $$TrackedProductsTableFilterComposer
 
   ColumnFilters<String> get imageUrl => $composableBuilder(
     column: $table.imageUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get closedAt => $composableBuilder(
+    column: $table.closedAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -460,6 +566,16 @@ class $$TrackedProductsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get closedAt => $composableBuilder(
+    column: $table.closedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get expiryDate => $composableBuilder(
     column: $table.expiryDate,
     builder: (column) => ColumnOrderings(column),
@@ -486,6 +602,12 @@ class $$TrackedProductsTableAnnotationComposer
 
   GeneratedColumn<String> get imageUrl =>
       $composableBuilder(column: $table.imageUrl, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get closedAt =>
+      $composableBuilder(column: $table.closedAt, builder: (column) => column);
 
   GeneratedColumn<DateTime> get expiryDate => $composableBuilder(
     column: $table.expiryDate,
@@ -534,6 +656,8 @@ class $$TrackedProductsTableTableManager
                 Value<String> code = const Value.absent(),
                 Value<String?> name = const Value.absent(),
                 Value<String?> imageUrl = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<DateTime?> closedAt = const Value.absent(),
                 Value<DateTime> expiryDate = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TrackedProductsCompanion(
@@ -541,6 +665,8 @@ class $$TrackedProductsTableTableManager
                 code: code,
                 name: name,
                 imageUrl: imageUrl,
+                status: status,
+                closedAt: closedAt,
                 expiryDate: expiryDate,
                 rowid: rowid,
               ),
@@ -550,6 +676,8 @@ class $$TrackedProductsTableTableManager
                 required String code,
                 Value<String?> name = const Value.absent(),
                 Value<String?> imageUrl = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<DateTime?> closedAt = const Value.absent(),
                 required DateTime expiryDate,
                 Value<int> rowid = const Value.absent(),
               }) => TrackedProductsCompanion.insert(
@@ -557,6 +685,8 @@ class $$TrackedProductsTableTableManager
                 code: code,
                 name: name,
                 imageUrl: imageUrl,
+                status: status,
+                closedAt: closedAt,
                 expiryDate: expiryDate,
                 rowid: rowid,
               ),
