@@ -34,10 +34,16 @@ class RecipeView extends StatelessWidget {
   static List<_Block> _parse(String raw) {
     final blocks = <_Block>[];
     var inIngredients = false;
+    var afterBlank = false;
 
     for (final rawLine in raw.split('\n')) {
       final line = _clean(rawLine);
-      if (line.isEmpty) continue;
+      if (line.isEmpty) {
+        afterBlank = true;
+        continue;
+      }
+      final separated = afterBlank;
+      afterBlank = false;
 
       if (_titleRegExp.hasMatch(line)) {
         blocks.add(_Block(_Kind.title, line.replaceFirst(_titleRegExp, '')));
@@ -65,7 +71,7 @@ class RecipeView extends StatelessWidget {
         continue;
       }
       final last = blocks.isEmpty ? null : blocks.last;
-      if (last != null && (last.kind == _Kind.step)) {
+      if (last != null && last.kind == _Kind.step && !separated) {
         last.text = '${last.text} $line';
       } else if (blocks.isEmpty) {
         blocks.add(_Block(_Kind.title, line));

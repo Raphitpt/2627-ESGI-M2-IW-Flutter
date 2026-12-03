@@ -29,19 +29,15 @@ Application en ligne : https://raphitpt.github.io/BonAvant/
 
 ## Captures d'écran
 
-Les captures sont à placer dans `docs/captures/` avec les noms ci-dessous.
+| Accueil (suivi) | Ajout d'un produit | Bilan |
+| --------------- | ------------------ | ----- |
+| ![Accueil](docs/captures/accueil.png) | ![Ajout](docs/captures/ajout.png) | ![Bilan](docs/captures/bilan.png) |
 
-| Accueil (suivi)                            | Ajout d'un produit                       | Bilan                                |
-| ------------------------------------------ | ---------------------------------------- | ------------------------------------ |
-| ![Accueil](docs/captures/accueil.png)      | ![Ajout](docs/captures/ajout.png)        | ![Bilan](docs/captures/bilan.png)    |
+| Détail d'un produit | Favoris | Que cuisiner ? |
+| ------------------- | ------- | -------------- |
+| ![Détail](docs/captures/detail.png) | ![Favoris](docs/captures/favoris.png) | ![Recette](docs/captures/recette.png) |
 
-| Détail d'un produit                        | Scanner                                  | Favoris                              |
-| ------------------------------------------ | ---------------------------------------- | ------------------------------------ |
-| ![Détail](docs/captures/detail.png)        | ![Scanner](docs/captures/scanner.png)    | ![Favoris](docs/captures/favoris.png) |
-
-| Que cuisiner ?                             |
-| ------------------------------------------ |
-| ![Recette](docs/captures/recette.png)      |
+Captures prises dans un navigateur au format téléphone, avec des données d'exemple. Le texte de la recette est une vraie réponse du modèle. L'écran du scanner n'est pas montré : il demande une caméra.
 
 ## Écrans
 
