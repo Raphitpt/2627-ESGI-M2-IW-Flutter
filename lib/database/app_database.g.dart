@@ -67,7 +67,7 @@ class $TrackedProductsTable extends TrackedProducts
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-    defaultValue: const Constant('pantry'),
+    defaultValue: const Constant('closet'),
   );
   static const VerificationMeta _closedAtMeta = const VerificationMeta(
     'closedAt',
@@ -222,8 +222,6 @@ class TrackedProductRow extends DataClass
   final String? name;
   final String? imageUrl;
   final String status;
-
-  /// Où le produit est rangé : fridge, freezer ou pantry.
   final String location;
   final DateTime? closedAt;
   final DateTime expiryDate;

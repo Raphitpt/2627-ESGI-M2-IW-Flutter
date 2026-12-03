@@ -49,6 +49,8 @@ class AppDatabase extends _$AppDatabase {
         expiryDate: product.expiryDate,
         name: Value(product.name),
         imageUrl: Value(product.imageUrl),
+        status: Value(product.status),
+        location: Value(product.location.name),
       ),
     );
   }

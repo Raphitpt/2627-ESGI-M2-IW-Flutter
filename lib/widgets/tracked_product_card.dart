@@ -27,7 +27,7 @@ class TrackedProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final status = item.status;
+    final status = item.expiryStatus;
 
     return Dismissible(
       key: Key(item.id),

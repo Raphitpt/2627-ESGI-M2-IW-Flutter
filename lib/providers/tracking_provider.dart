@@ -17,6 +17,9 @@ class TrackingProvider extends ChangeNotifier {
               expiryDate: row.expiryDate,
               name: row.name,
               imageUrl: row.imageUrl,
+              status: row.status,
+              location: StorageLocation.values.byName(row.location),
+              closedAt: row.closedAt,
             ),
           )
           .toList();

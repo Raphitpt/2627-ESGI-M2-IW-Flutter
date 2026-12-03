@@ -11,11 +11,25 @@ enum ExpiryStatus {
   final Color color;
 }
 
+enum StorageLocation {
+  fridge('Frigo', Icon(Icons.kitchen)),
+  freeze('Congélateur', Icon(Icons.ac_unit)),
+  closet('Placard', Icon(Icons.shelves));
+
+  const StorageLocation(this.label, this.icon);
+
+  final String label;
+  final Icon icon;
+}
+
 class TrackedProduct {
   final String id;
   final String code;
   final String? name;
   final String? imageUrl;
+  final String status;
+  final StorageLocation location;
+  final DateTime? closedAt;
   final DateTime expiryDate;
 
   TrackedProduct({
@@ -23,6 +37,9 @@ class TrackedProduct {
     required this.code,
     this.name,
     this.imageUrl,
+    required this.status,
+    required this.location,
+    this.closedAt,
     required this.expiryDate,
   });
 
@@ -37,7 +54,7 @@ class TrackedProduct {
     return expiry.difference(today).inDays;
   }
 
-  ExpiryStatus get status {
+  ExpiryStatus get expiryStatus {
     return switch (daysLeft) {
       < 0 => ExpiryStatus.expired,
       0 => ExpiryStatus.lastDay,

@@ -53,6 +53,8 @@ class _AddTrackingScreenState extends State<AddTrackingScreen> {
         code: widget.code,
         name: product.name,
         imageUrl: product.imageUrl,
+        status: 'active',
+        location: StorageLocation.closet,
         expiryDate: expiryDate,
       ),
     );
